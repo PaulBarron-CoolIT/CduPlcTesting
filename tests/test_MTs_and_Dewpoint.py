@@ -139,7 +139,7 @@ async def setup():
 
 
 @pytest.mark.usefixtures("setup", "setup_redfish")
-class Test_Dewpoint:
+class Test_MTs_and_Dewpoint:
     # 65F,20%=23F 75F,60%=60.1F
     # LN ( (R/100) * EXP( (18.678-T/234.5) * (T/(257.14+T)  )  )  )
     # (257.14 * G) / (18.678 - G)

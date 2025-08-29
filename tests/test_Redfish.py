@@ -155,14 +155,14 @@ class Test_RedFish:
     ):
         # Arrange
         alarmNum = 276
-        initAlarm = await cdu.readAlarm(alarmNum)
+        initAlarm = await cdu.read_alarm(alarmNum)
 
         # Act
         myRedfish.patch(pathRoot + pathDpSetpoint, {"SetPoint": setpoint})
         sleep(4)
 
         # Assert
-        finalAlarm = await cdu.readAlarm(alarmNum)
-        await cdu.setAckAndClearAlarms()
+        finalAlarm = await cdu.read_alarm(alarmNum)
+        await cdu.set_ack_and_clear_alarms()
         sleep(5)
         assert (initAlarm, finalAlarm) == (False, True)

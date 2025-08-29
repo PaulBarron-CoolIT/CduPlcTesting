@@ -13,22 +13,22 @@ class Test_PTs:
     )
     @pytest.mark.asyncio
     async def test_set_PT(self, scaledOutput, simulatedValue, scaledHmiValue):
-        await cdu.setSimulatedInt(
+        await cdu.set_simulated_int(
             "pressures", SimulatedPressures.PT01.value, simulatedValue
         )
         sleep(3)
-        readVal = await cdu.readInt(scaledOutput)
+        readVal = await cdu.read_int(scaledOutput)
         assert readVal == scaledHmiValue
 
     @pytest.mark.asyncio
     async def test_alarm_47(self):
-        await cdu.setSimulatedInt("pressures", SimulatedPressures.PT01.value, 6000)
-        await cdu.setAckAndClearAlarms()
+        await cdu.set_simulated_int("pressures", SimulatedPressures.PT01.value, 6000)
+        await cdu.set_ack_and_clear_alarms()
         sleep(3)
 
-        initResp = await cdu.readAlarm(47)
-        await cdu.setSimulatedInt("pressures", SimulatedPressures.PT01.value, 21000)
+        initResp = await cdu.read_alarm(47)
+        await cdu.set_simulated_int("pressures", SimulatedPressures.PT01.value, 21000)
 
         sleep(3)
-        finalResp = await cdu.readAlarm(47)
+        finalResp = await cdu.read_alarm(47)
         assert (initResp, finalResp) == (False, True)

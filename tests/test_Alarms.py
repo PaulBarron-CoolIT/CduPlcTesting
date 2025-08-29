@@ -30,126 +30,126 @@ defaultTemp = 400
 
 @pytest_asyncio.fixture(scope="function")
 async def setup():
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "pressures", SimulatedPressures.PT01.value, defaultSecondarySupplyPressure
     )
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "pressures", SimulatedPressures.PT02.value, defaultSecondarySupplyPressure
     )
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "pressures", SimulatedPressures.PT32.value, defaultSecondaryReturnPressure
     )
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "pressures", SimulatedPressures.PT42.value, defaultSecondaryReturnPressure
     )
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "pressures", SimulatedPressures.PT51.value, defaultPrimarySupplyPressure
     )
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "pressures", SimulatedPressures.PT52.value, defaultPrimarySupplyPressure
     )
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "pressures", SimulatedPressures.PT61.value, defaultPrimaryReturnPressure
     )
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "pressures", SimulatedPressures.PT62.value, defaultPrimaryReturnPressure
     )
 
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "rtds", SimulatedTemps.TT01.value, defaultSecondaryReturnTemp
     )
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "rtds", SimulatedTemps.TT02.value, defaultSecondaryReturnTemp
     )
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "rtds", SimulatedTemps.TT31.value, defaultSecondarySupplyTemp
     )
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "rtds", SimulatedTemps.TT41.value, defaultSecondarySupplyTemp
     )
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "rtds", SimulatedTemps.TT61.value, defaultPrimaryReturnTemp
     )
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "rtds", SimulatedTemps.TT62.value, defaultPrimaryReturnTemp
     )
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "rtds", SimulatedTemps.TT51.value, defaultPrimarySupplyTemp
     )
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "rtds", SimulatedTemps.TT52.value, defaultPrimarySupplyTemp
     )
 
-    await cdu.setSimulatedInt("flow", SimulatedFlows.FT01.value, defaultFlowSecondary)
-    await cdu.setSimulatedInt("flow", SimulatedFlows.FT61.value, defaultFlowPrimary)
+    await cdu.set_simulated_int("flow", SimulatedFlows.FT01.value, defaultFlowSecondary)
+    await cdu.set_simulated_int("flow", SimulatedFlows.FT61.value, defaultFlowPrimary)
 
-    await cdu.setSimulatedInt("air", SimulatedAir.humidity.value, defaultHumidity)
-    await cdu.setSimulatedInt("air", SimulatedAir.temp.value, defaultTemp)
+    await cdu.set_simulated_int("air", SimulatedAir.humidity.value, defaultHumidity)
+    await cdu.set_simulated_int("air", SimulatedAir.temp.value, defaultTemp)
 
     sleep(1)
-    await cdu.setAckAndClearAlarms()
+    await cdu.set_ack_and_clear_alarms()
     sleep(1)
 
     yield
 
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "pressures", SimulatedPressures.PT01.value, defaultSecondarySupplyPressure
     )
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "pressures", SimulatedPressures.PT02.value, defaultSecondarySupplyPressure
     )
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "pressures", SimulatedPressures.PT32.value, defaultSecondaryReturnPressure
     )
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "pressures", SimulatedPressures.PT42.value, defaultSecondaryReturnPressure
     )
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "pressures", SimulatedPressures.PT51.value, defaultPrimarySupplyPressure
     )
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "pressures", SimulatedPressures.PT52.value, defaultPrimarySupplyPressure
     )
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "pressures", SimulatedPressures.PT61.value, defaultPrimaryReturnPressure
     )
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "pressures", SimulatedPressures.PT62.value, defaultPrimaryReturnPressure
     )
 
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "rtds", SimulatedTemps.TT01.value, defaultSecondaryReturnTemp
     )
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "rtds", SimulatedTemps.TT02.value, defaultSecondaryReturnTemp
     )
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "rtds", SimulatedTemps.TT31.value, defaultSecondarySupplyTemp
     )
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "rtds", SimulatedTemps.TT41.value, defaultSecondarySupplyTemp
     )
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "rtds", SimulatedTemps.TT61.value, defaultPrimaryReturnTemp
     )
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "rtds", SimulatedTemps.TT62.value, defaultPrimaryReturnTemp
     )
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "rtds", SimulatedTemps.TT51.value, defaultPrimarySupplyTemp
     )
-    await cdu.setSimulatedInt(
+    await cdu.set_simulated_int(
         "rtds", SimulatedTemps.TT52.value, defaultPrimarySupplyTemp
     )
 
-    await cdu.setSimulatedInt("flow", SimulatedFlows.FT01.value, defaultFlowSecondary)
-    await cdu.setSimulatedInt("flow", SimulatedFlows.FT61.value, defaultFlowPrimary)
+    await cdu.set_simulated_int("flow", SimulatedFlows.FT01.value, defaultFlowSecondary)
+    await cdu.set_simulated_int("flow", SimulatedFlows.FT61.value, defaultFlowPrimary)
 
-    await cdu.setSimulatedInt("air", SimulatedAir.humidity.value, defaultHumidity)
-    await cdu.setSimulatedInt("air", SimulatedAir.temp.value, defaultTemp)
+    await cdu.set_simulated_int("air", SimulatedAir.humidity.value, defaultHumidity)
+    await cdu.set_simulated_int("air", SimulatedAir.temp.value, defaultTemp)
 
     sleep(1)
-    await cdu.setAckAndClearAlarms()
+    await cdu.set_ack_and_clear_alarms()
     sleep(1)
 
 
@@ -164,39 +164,39 @@ class Test_Alarms:
         self, alarmNum, supplyPressureMilliamps, returnPressureMilliamps
     ):
         # Arrange
-        await cdu.setSimulatedInt(
+        await cdu.set_simulated_int(
             "pressures", SimulatedPressures.PT32.value, defaultSecondarySupplyPressure
         )
-        await cdu.setSimulatedInt(
+        await cdu.set_simulated_int(
             "pressures", SimulatedPressures.PT42.value, defaultSecondarySupplyPressure
         )
-        await cdu.setSimulatedInt(
+        await cdu.set_simulated_int(
             "pressures", SimulatedPressures.PT01.value, defaultSecondaryReturnPressure
         )
-        await cdu.setSimulatedInt(
+        await cdu.set_simulated_int(
             "pressures", SimulatedPressures.PT02.value, defaultSecondaryReturnPressure
         )
-        await cdu.setAckAndClearAlarms()
+        await cdu.set_ack_and_clear_alarms()
         sleep(3)
 
         # Act
-        initAlarmState = await cdu.readAlarm(alarmNum)
-        await cdu.setSimulatedInt(
+        initAlarmState = await cdu.read_alarm(alarmNum)
+        await cdu.set_simulated_int(
             "pressures", SimulatedPressures.PT32.value, supplyPressureMilliamps
         )
-        await cdu.setSimulatedInt(
+        await cdu.set_simulated_int(
             "pressures", SimulatedPressures.PT42.value, supplyPressureMilliamps
         )
-        await cdu.setSimulatedInt(
+        await cdu.set_simulated_int(
             "pressures", SimulatedPressures.PT01.value, returnPressureMilliamps
         )
-        await cdu.setSimulatedInt(
+        await cdu.set_simulated_int(
             "pressures", SimulatedPressures.PT02.value, returnPressureMilliamps
         )
 
         # Assert
         sleep(3)
-        finalAlarmState = await cdu.readAlarm(alarmNum)
+        finalAlarmState = await cdu.read_alarm(alarmNum)
         assert (initAlarmState, finalAlarmState) == (False, True)
 
     @pytest.mark.parametrize(
@@ -208,39 +208,39 @@ class Test_Alarms:
         self, alarmNum, supplyPressureMilliamps, returnPressureMilliamps
     ):
         # Arrange
-        await cdu.setSimulatedInt(
+        await cdu.set_simulated_int(
             "pressures", SimulatedPressures.PT51.value, defaultPrimarySupplyPressure
         )
-        await cdu.setSimulatedInt(
+        await cdu.set_simulated_int(
             "pressures", SimulatedPressures.PT52.value, defaultPrimarySupplyPressure
         )
-        await cdu.setSimulatedInt(
+        await cdu.set_simulated_int(
             "pressures", SimulatedPressures.PT61.value, defaultPrimaryReturnPressure
         )
-        await cdu.setSimulatedInt(
+        await cdu.set_simulated_int(
             "pressures", SimulatedPressures.PT62.value, defaultPrimaryReturnPressure
         )
-        await cdu.setAckAndClearAlarms()
+        await cdu.set_ack_and_clear_alarms()
         sleep(3)
 
         # Act
-        initAlarmState = await cdu.readAlarm(alarmNum)
-        await cdu.setSimulatedInt(
+        initAlarmState = await cdu.read_alarm(alarmNum)
+        await cdu.set_simulated_int(
             "pressures", SimulatedPressures.PT51.value, supplyPressureMilliamps
         )
-        await cdu.setSimulatedInt(
+        await cdu.set_simulated_int(
             "pressures", SimulatedPressures.PT52.value, supplyPressureMilliamps
         )
-        await cdu.setSimulatedInt(
+        await cdu.set_simulated_int(
             "pressures", SimulatedPressures.PT61.value, returnPressureMilliamps
         )
-        await cdu.setSimulatedInt(
+        await cdu.set_simulated_int(
             "pressures", SimulatedPressures.PT62.value, returnPressureMilliamps
         )
 
         # Assert
         sleep(3)
-        finalAlarmState = await cdu.readAlarm(alarmNum)
+        finalAlarmState = await cdu.read_alarm(alarmNum)
         assert (initAlarmState, finalAlarmState) == (False, True)
 
     @pytest.mark.parametrize("alarmNum, temp", [(235, 1500)])
@@ -249,24 +249,24 @@ class Test_Alarms:
         self, alarmNum, temp
     ):
         # Arrange
-        await cdu.setSimulatedInt(
+        await cdu.set_simulated_int(
             "rtds", SimulatedTemps.TT51.value, defaultPrimarySupplyTemp
         )
-        await cdu.setSimulatedInt(
+        await cdu.set_simulated_int(
             "rtds", SimulatedTemps.TT52.value, defaultPrimarySupplyTemp
         )
 
-        await cdu.setAckAndClearAlarms()
+        await cdu.set_ack_and_clear_alarms()
         sleep(3)
 
         # Act
-        initAlarmState = await cdu.readAlarm(alarmNum)
-        await cdu.setSimulatedInt("rtds", SimulatedTemps.TT51.value, temp)
-        await cdu.setSimulatedInt("rtds", SimulatedTemps.TT52.value, temp)
+        initAlarmState = await cdu.read_alarm(alarmNum)
+        await cdu.set_simulated_int("rtds", SimulatedTemps.TT51.value, temp)
+        await cdu.set_simulated_int("rtds", SimulatedTemps.TT52.value, temp)
 
         # Assert
         sleep(5)
-        finalAlarmState = await cdu.readAlarm(alarmNum)
+        finalAlarmState = await cdu.read_alarm(alarmNum)
         # Add check for valve going to Max Open mode
         assert (initAlarmState, finalAlarmState) == (False, True)
 
@@ -276,24 +276,24 @@ class Test_Alarms:
         self, alarmNum, temp
     ):
         # Arrange
-        await cdu.setSimulatedInt(
+        await cdu.set_simulated_int(
             "rtds", SimulatedTemps.TT61.value, defaultPrimarySupplyTemp
         )
-        await cdu.setSimulatedInt(
+        await cdu.set_simulated_int(
             "rtds", SimulatedTemps.TT62.value, defaultPrimarySupplyTemp
         )
 
-        await cdu.setAckAndClearAlarms()
+        await cdu.set_ack_and_clear_alarms()
         sleep(3)
 
         # Act
-        initAlarmState = await cdu.readAlarm(alarmNum)
-        await cdu.setSimulatedInt("rtds", SimulatedTemps.TT61.value, temp)
-        await cdu.setSimulatedInt("rtds", SimulatedTemps.TT62.value, temp)
+        initAlarmState = await cdu.read_alarm(alarmNum)
+        await cdu.set_simulated_int("rtds", SimulatedTemps.TT61.value, temp)
+        await cdu.set_simulated_int("rtds", SimulatedTemps.TT62.value, temp)
 
         # Assert
         sleep(5)
-        finalAlarmState = await cdu.readAlarm(alarmNum)
+        finalAlarmState = await cdu.read_alarm(alarmNum)
         # Add check for valve going to Max Open mode
         assert (initAlarmState, finalAlarmState) == (False, True)
 
@@ -303,24 +303,24 @@ class Test_Alarms:
         self, alarmNum, temp
     ):
         # Arrange
-        await cdu.setSimulatedInt(
+        await cdu.set_simulated_int(
             "rtds", SimulatedTemps.TT01.value, defaultPrimarySupplyTemp
         )
-        await cdu.setSimulatedInt(
+        await cdu.set_simulated_int(
             "rtds", SimulatedTemps.TT02.value, defaultPrimarySupplyTemp
         )
 
-        await cdu.setAckAndClearAlarms()
+        await cdu.set_ack_and_clear_alarms()
         sleep(3)
 
         # Act
-        initAlarmState = await cdu.readAlarm(alarmNum)
-        await cdu.setSimulatedInt("rtds", SimulatedTemps.TT01.value, temp)
-        await cdu.setSimulatedInt("rtds", SimulatedTemps.TT02.value, temp)
+        initAlarmState = await cdu.read_alarm(alarmNum)
+        await cdu.set_simulated_int("rtds", SimulatedTemps.TT01.value, temp)
+        await cdu.set_simulated_int("rtds", SimulatedTemps.TT02.value, temp)
 
         # Assert
         sleep(5)
-        finalAlarmState = await cdu.readAlarm(alarmNum)
+        finalAlarmState = await cdu.read_alarm(alarmNum)
         # Add check for valve going to Max Open mode
         assert (initAlarmState, finalAlarmState) == (False, True)
 
@@ -330,24 +330,24 @@ class Test_Alarms:
         self, alarmNum, temp
     ):
         # Arrange
-        await cdu.setSimulatedInt(
+        await cdu.set_simulated_int(
             "rtds", SimulatedTemps.TT31.value, defaultPrimarySupplyTemp
         )
-        await cdu.setSimulatedInt(
+        await cdu.set_simulated_int(
             "rtds", SimulatedTemps.TT41.value, defaultPrimarySupplyTemp
         )
 
-        await cdu.setAckAndClearAlarms()
+        await cdu.set_ack_and_clear_alarms()
         sleep(3)
 
         # Act
-        initAlarmState = await cdu.readAlarm(alarmNum)
-        await cdu.setSimulatedInt("rtds", SimulatedTemps.TT31.value, temp)
-        await cdu.setSimulatedInt("rtds", SimulatedTemps.TT41.value, temp)
+        initAlarmState = await cdu.read_alarm(alarmNum)
+        await cdu.set_simulated_int("rtds", SimulatedTemps.TT31.value, temp)
+        await cdu.set_simulated_int("rtds", SimulatedTemps.TT41.value, temp)
 
         # Assert
         sleep(5)
-        finalAlarmState = await cdu.readAlarm(alarmNum)
+        finalAlarmState = await cdu.read_alarm(alarmNum)
         # Add check for valve going to Max Open mode
         assert (initAlarmState, finalAlarmState) == (False, True)
 
@@ -357,22 +357,22 @@ class Test_Alarms:
     )
     @pytest.mark.asyncio
     async def test_cooling_capacity(self, flow, secondaryReturnTemp, result):
-        await cdu.setSimulatedInt(
+        await cdu.set_simulated_int(
             "rtds", SimulatedTemps.TT01.value, secondaryReturnTemp
         )
-        await cdu.setSimulatedInt(
+        await cdu.set_simulated_int(
             "rtds", SimulatedTemps.TT02.value, secondaryReturnTemp
         )
-        await cdu.setSimulatedInt(
+        await cdu.set_simulated_int(
             "rtds", SimulatedTemps.TT31.value, defaultSecondarySupplyTemp
         )
-        await cdu.setSimulatedInt(
+        await cdu.set_simulated_int(
             "rtds", SimulatedTemps.TT41.value, defaultSecondarySupplyTemp
         )
-        await cdu.setSimulatedInt("flow", SimulatedFlows.FT01.value, flow)
+        await cdu.set_simulated_int("flow", SimulatedFlows.FT01.value, flow)
 
         # Assert
         sleep(3)
-        coolingCapacity = await cdu.readInt("coolingCapacity")
+        coolingCapacity = await cdu.read_int("coolingCapacity")
         print(coolingCapacity)
         assert coolingCapacity == result

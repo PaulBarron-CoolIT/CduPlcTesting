@@ -11,7 +11,7 @@ nodeidInt = "PT01"
 nodeidAckAndClear = "clearAndAckAlarms"
 
 
-def Create_NodeId(endpoint):
+def Create_node_id(endpoint):
     return "ns=" + str(ns) + ";" + "s=" + nodeidRoot + "." + endpoint
 
 
@@ -22,55 +22,55 @@ class CDU:
         pass
 
     @classmethod
-    async def setAckAndClearAlarms(self):
-        await self.commsInterface.writeBit(Create_NodeId(nodeidAckAndClear), True)
+    async def set_ack_and_clear_alarms(self):
+        await self.commsInterface.write_bit(Create_node_id(nodeidAckAndClear), True)
 
     @classmethod
-    async def setLT11(self, writeVal):
-        await self.commsInterface.writeArrayBit(
-            Create_NodeId(nodeidDigital), SimulatedDigitals.LT11, writeVal
+    async def set_LT11(self, writeVal):
+        await self.commsInterface.write_array_bit(
+            Create_node_id(nodeidDigital), SimulatedDigitals.LT11, writeVal
         )
 
     @classmethod
-    async def setLT12(self, writeVal):
-        await self.commsInterface.writeArrayBit(
-            Create_NodeId(nodeidDigital), SimulatedDigitals.LT12, writeVal
+    async def set_LT12(self, writeVal):
+        await self.commsInterface.write_array_bit(
+            Create_node_id(nodeidDigital), SimulatedDigitals.LT12, writeVal
         )
 
     @classmethod
-    async def setLT13(self, writeVal):
-        await self.commsInterface.writeArrayBit(
-            Create_NodeId(nodeidDigital), SimulatedDigitals.LT13, writeVal
+    async def set_LT13(self, writeVal):
+        await self.commsInterface.write_array_bit(
+            Create_node_id(nodeidDigital), SimulatedDigitals.LT13, writeVal
         )
 
     @classmethod
-    async def setInt(self, nodeid, writeVal):
-        await self.commsInterface.writeInt(Create_NodeId(nodeid), writeVal)
+    async def set_int(self, nodeid, writeVal):
+        await self.commsInterface.write_int(Create_node_id(nodeid), writeVal)
 
     @classmethod
-    async def setSimulatedInt(self, nodeid, index, writeVal):
-        await self.commsInterface.writeArrayInt(
-            Create_NodeId(nodeidSimulatedInputs + "." + nodeid), index, writeVal
+    async def set_simulated_int(self, nodeid, index, writeVal):
+        await self.commsInterface.write_array_int(
+            Create_node_id(nodeidSimulatedInputs + "." + nodeid), index, writeVal
         )
 
     @classmethod
-    async def readLT11(self):
-        return await self.commsInterface.readArrayBit(
-            Create_NodeId(nodeidDigital), SimulatedDigitals.LT11
+    async def read_LT11(self):
+        return await self.commsInterface.read_array_bit(
+            Create_node_id(nodeidDigital), SimulatedDigitals.LT11
         )
 
     @classmethod
-    async def readLT12(self):
-        return await self.commsInterface.readArrayBit(
-            Create_NodeId(nodeidDigital), SimulatedDigitals.LT12
+    async def read_LT12(self):
+        return await self.commsInterface.read_array_bit(
+            Create_node_id(nodeidDigital), SimulatedDigitals.LT12
         )
 
     @classmethod
-    async def readAlarm(self, alarmNum):
-        return await self.commsInterface.readBit(
-            Create_NodeId(nodeidAlarm + str(alarmNum))
+    async def read_alarm(self, alarmNum):
+        return await self.commsInterface.read_bit(
+            Create_node_id(nodeidAlarm + str(alarmNum))
         )
 
     @classmethod
-    async def readInt(self, nodeid):
-        return await self.commsInterface.readInt(Create_NodeId(nodeid))
+    async def read_int(self, nodeid):
+        return await self.commsInterface.read_int(Create_node_id(nodeid))

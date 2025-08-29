@@ -12,18 +12,18 @@ class myOpcUa:
     def __init__(self, ip, port):
         self.url = "opc.tcp://" + ip + ":" + str(port)  # 192.168.1.2:48020
 
-    async def readBit(self, nodeid):
+    async def read_bit(self, nodeid):
         async with asyncua.Client(url=self.url) as client:
             node = client.get_node(nodeid)
             return await node.read_value()
 
-    async def readArrayBit(self, nodeid, index):
+    async def read_array_bit(self, nodeid, index):
         async with asyncua.Client(url=self.url) as client:
             nodeArray = client.get_node(nodeid)
             list = await nodeArray.read_value()
             return list[index.value]
 
-    async def writeBit(self, nodeid, writeVal):
+    async def write_bit(self, nodeid, writeVal):
         async with asyncua.Client(url=self.url) as client:
             node = client.get_node(nodeid)
             datavalue = asyncua.ua.DataValue(
@@ -32,7 +32,7 @@ class myOpcUa:
             await node.set_value(datavalue)
             return await node.read_value()
 
-    async def writeArrayBit(self, nodeid, arrayIndex, writeVal):
+    async def write_array_bit(self, nodeid, arrayIndex, writeVal):
         async with asyncua.Client(url=self.url) as client:
             node = client.get_node(nodeid)
             array = await node.read_value()
@@ -43,18 +43,18 @@ class myOpcUa:
             await node.set_value(datavalue)
             return array[arrayIndex.value]
 
-    async def readInt(self, nodeid):
+    async def read_int(self, nodeid):
         async with asyncua.Client(url=self.url) as client:
             node = client.get_node(nodeid)
             return await node.read_value()
 
-    async def readArrayInt(self, nodeid, index):
+    async def read_array_int(self, nodeid, index):
         async with asyncua.Client(url=self.url) as client:
             nodeArray = client.get_node(nodeid)
             list = await nodeArray.read_value()
             return list[index.value]
 
-    async def writeInt(self, nodeid, writeVal):
+    async def write_int(self, nodeid, writeVal):
         async with asyncua.Client(url=self.url) as client:
             node = client.get_node(nodeid)
             datavalue = asyncua.ua.DataValue(
@@ -63,7 +63,7 @@ class myOpcUa:
             await node.set_value(datavalue)
             return await node.read_value()
 
-    async def writeArrayInt(self, nodeid, arrayIndex, writeVal):
+    async def write_array_int(self, nodeid, arrayIndex, writeVal):
         async with asyncua.Client(url=self.url) as client:
             node = client.get_node(nodeid)
             array = await node.read_value()

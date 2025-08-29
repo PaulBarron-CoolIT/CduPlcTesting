@@ -1,7 +1,7 @@
 import pytest
 import pytest_asyncio
 from time import sleep
-import constants as c
+from constants import *
 from cdu import CDU
 import test_Redfish as rf
 
@@ -16,62 +16,60 @@ async def setup_redfish():
 @pytest_asyncio.fixture(scope="function")
 async def setup():
     await cdu.set_simulated_int(
-        "pressures", c.SimulatedPressures.PT01.value, c.defaultSecondarySupplyPressure
+        "pressures", SimulatedPressures.PT01.value, defaultSecondarySupplyPressure
     )
     await cdu.set_simulated_int(
-        "pressures", c.SimulatedPressures.PT02.value, c.defaultSecondarySupplyPressure
+        "pressures", SimulatedPressures.PT02.value, defaultSecondarySupplyPressure
     )
     await cdu.set_simulated_int(
-        "pressures", c.SimulatedPressures.PT32.value, c.defaultSecondaryReturnPressure
+        "pressures", SimulatedPressures.PT32.value, defaultSecondaryReturnPressure
     )
     await cdu.set_simulated_int(
-        "pressures", c.SimulatedPressures.PT42.value, c.defaultSecondaryReturnPressure
+        "pressures", SimulatedPressures.PT42.value, defaultSecondaryReturnPressure
     )
     await cdu.set_simulated_int(
-        "pressures", c.SimulatedPressures.PT51.value, c.defaultPrimarySupplyPressure
+        "pressures", SimulatedPressures.PT51.value, defaultPrimarySupplyPressure
     )
     await cdu.set_simulated_int(
-        "pressures", c.SimulatedPressures.PT52.value, c.defaultPrimarySupplyPressure
+        "pressures", SimulatedPressures.PT52.value, defaultPrimarySupplyPressure
     )
     await cdu.set_simulated_int(
-        "pressures", c.SimulatedPressures.PT61.value, c.defaultPrimaryReturnPressure
+        "pressures", SimulatedPressures.PT61.value, defaultPrimaryReturnPressure
     )
     await cdu.set_simulated_int(
-        "pressures", c.SimulatedPressures.PT62.value, c.defaultPrimaryReturnPressure
+        "pressures", SimulatedPressures.PT62.value, defaultPrimaryReturnPressure
     )
 
     await cdu.set_simulated_int(
-        "rtds", c.SimulatedTemps.TT01.value, c.defaultSecondaryReturnTemp
+        "rtds", SimulatedTemps.TT01.value, defaultSecondaryReturnTemp
     )
     await cdu.set_simulated_int(
-        "rtds", c.SimulatedTemps.TT02.value, c.defaultSecondaryReturnTemp
+        "rtds", SimulatedTemps.TT02.value, defaultSecondaryReturnTemp
     )
     await cdu.set_simulated_int(
-        "rtds", c.SimulatedTemps.TT31.value, c.defaultSecondarySupplyTemp
+        "rtds", SimulatedTemps.TT31.value, defaultSecondarySupplyTemp
     )
     await cdu.set_simulated_int(
-        "rtds", c.SimulatedTemps.TT41.value, c.defaultSecondarySupplyTemp
+        "rtds", SimulatedTemps.TT41.value, defaultSecondarySupplyTemp
     )
     await cdu.set_simulated_int(
-        "rtds", c.SimulatedTemps.TT61.value, c.defaultPrimaryReturnTemp
+        "rtds", SimulatedTemps.TT61.value, defaultPrimaryReturnTemp
     )
     await cdu.set_simulated_int(
-        "rtds", c.SimulatedTemps.TT62.value, c.defaultPrimaryReturnTemp
+        "rtds", SimulatedTemps.TT62.value, defaultPrimaryReturnTemp
     )
     await cdu.set_simulated_int(
-        "rtds", c.SimulatedTemps.TT51.value, c.defaultPrimarySupplyTemp
+        "rtds", SimulatedTemps.TT51.value, defaultPrimarySupplyTemp
     )
     await cdu.set_simulated_int(
-        "rtds", c.SimulatedTemps.TT52.value, c.defaultPrimarySupplyTemp
+        "rtds", SimulatedTemps.TT52.value, defaultPrimarySupplyTemp
     )
 
-    await cdu.set_simulated_int(
-        "flow", c.SimulatedFlows.FT01.value, c.defaultFlowSecondary
-    )
-    await cdu.set_simulated_int("flow", c.SimulatedFlows.FT61.value, c.defaultFlowPrimary)
+    await cdu.set_simulated_int("flow", SimulatedFlows.FT01.value, defaultFlowSecondary)
+    await cdu.set_simulated_int("flow", SimulatedFlows.FT61.value, defaultFlowPrimary)
 
-    await cdu.set_simulated_int("air", c.SimulatedAir.humidity.value, c.defaultHumidity)
-    await cdu.set_simulated_int("air", c.SimulatedAir.temp.value, c.defaultTemp)
+    await cdu.set_simulated_int("air", SimulatedAir.humidity.value, defaultHumidity)
+    await cdu.set_simulated_int("air", SimulatedAir.temp.value, defaultTemp)
 
     sleep(1)
     await cdu.set_ack_and_clear_alarms()
@@ -80,62 +78,60 @@ async def setup():
     yield
 
     await cdu.set_simulated_int(
-        "pressures", c.SimulatedPressures.PT01.value, c.defaultSecondarySupplyPressure
+        "pressures", SimulatedPressures.PT01.value, defaultSecondarySupplyPressure
     )
     await cdu.set_simulated_int(
-        "pressures", c.SimulatedPressures.PT02.value, c.defaultSecondarySupplyPressure
+        "pressures", SimulatedPressures.PT02.value, defaultSecondarySupplyPressure
     )
     await cdu.set_simulated_int(
-        "pressures", c.SimulatedPressures.PT32.value, c.defaultSecondaryReturnPressure
+        "pressures", SimulatedPressures.PT32.value, defaultSecondaryReturnPressure
     )
     await cdu.set_simulated_int(
-        "pressures", c.SimulatedPressures.PT42.value, c.defaultSecondaryReturnPressure
+        "pressures", SimulatedPressures.PT42.value, defaultSecondaryReturnPressure
     )
     await cdu.set_simulated_int(
-        "pressures", c.SimulatedPressures.PT51.value, c.defaultPrimarySupplyPressure
+        "pressures", SimulatedPressures.PT51.value, defaultPrimarySupplyPressure
     )
     await cdu.set_simulated_int(
-        "pressures", c.SimulatedPressures.PT52.value, c.defaultPrimarySupplyPressure
+        "pressures", SimulatedPressures.PT52.value, defaultPrimarySupplyPressure
     )
     await cdu.set_simulated_int(
-        "pressures", c.SimulatedPressures.PT61.value, c.defaultPrimaryReturnPressure
+        "pressures", SimulatedPressures.PT61.value, defaultPrimaryReturnPressure
     )
     await cdu.set_simulated_int(
-        "pressures", c.SimulatedPressures.PT62.value, c.defaultPrimaryReturnPressure
+        "pressures", SimulatedPressures.PT62.value, defaultPrimaryReturnPressure
     )
 
     await cdu.set_simulated_int(
-        "rtds", c.SimulatedTemps.TT01.value, c.defaultSecondaryReturnTemp
+        "rtds", SimulatedTemps.TT01.value, defaultSecondaryReturnTemp
     )
     await cdu.set_simulated_int(
-        "rtds", c.SimulatedTemps.TT02.value, c.defaultSecondaryReturnTemp
+        "rtds", SimulatedTemps.TT02.value, defaultSecondaryReturnTemp
     )
     await cdu.set_simulated_int(
-        "rtds", c.SimulatedTemps.TT31.value, c.defaultSecondarySupplyTemp
+        "rtds", SimulatedTemps.TT31.value, defaultSecondarySupplyTemp
     )
     await cdu.set_simulated_int(
-        "rtds", c.SimulatedTemps.TT41.value, c.defaultSecondarySupplyTemp
+        "rtds", SimulatedTemps.TT41.value, defaultSecondarySupplyTemp
     )
     await cdu.set_simulated_int(
-        "rtds", c.SimulatedTemps.TT61.value, c.defaultPrimaryReturnTemp
+        "rtds", SimulatedTemps.TT61.value, defaultPrimaryReturnTemp
     )
     await cdu.set_simulated_int(
-        "rtds", c.SimulatedTemps.TT62.value, c.defaultPrimaryReturnTemp
+        "rtds", SimulatedTemps.TT62.value, defaultPrimaryReturnTemp
     )
     await cdu.set_simulated_int(
-        "rtds", c.SimulatedTemps.TT51.value, c.defaultPrimarySupplyTemp
+        "rtds", SimulatedTemps.TT51.value, defaultPrimarySupplyTemp
     )
     await cdu.set_simulated_int(
-        "rtds", c.SimulatedTemps.TT52.value, c.defaultPrimarySupplyTemp
+        "rtds", SimulatedTemps.TT52.value, defaultPrimarySupplyTemp
     )
 
-    await cdu.set_simulated_int(
-        "flow", c.SimulatedFlows.FT01.value, c.defaultFlowSecondary
-    )
-    await cdu.set_simulated_int("flow", c.SimulatedFlows.FT61.value, c.defaultFlowPrimary)
+    await cdu.set_simulated_int("flow", SimulatedFlows.FT01.value, defaultFlowSecondary)
+    await cdu.set_simulated_int("flow", SimulatedFlows.FT61.value, defaultFlowPrimary)
 
-    await cdu.set_simulated_int("air", c.SimulatedAir.humidity.value, c.defaultHumidity)
-    await cdu.set_simulated_int("air", c.SimulatedAir.temp.value, c.defaultTemp)
+    await cdu.set_simulated_int("air", SimulatedAir.humidity.value, defaultHumidity)
+    await cdu.set_simulated_int("air", SimulatedAir.temp.value, defaultTemp)
 
     sleep(1)
     await cdu.set_ack_and_clear_alarms()
@@ -166,9 +162,9 @@ class Test_Dewpoint:
 
         sleep(2)
         await cdu.set_simulated_int(
-            "air", c.SimulatedAir.humidity.value, simInputHumidity
+            "air", SimulatedAir.humidity.value, simInputHumidity
         )
-        await cdu.set_simulated_int("air", c.SimulatedAir.temp.value, simInputTemp)
+        await cdu.set_simulated_int("air", SimulatedAir.temp.value, simInputTemp)
         sleep(2)
         actualResult = await cdu.read_int("dewpoint")
         assert actualResult == expectedResult
@@ -184,8 +180,8 @@ class Test_Dewpoint:
         initAlarmState = await cdu.read_alarm(alarmNum)
 
         # Act
-        await cdu.set_simulated_int("air", c.SimulatedAir.humidity.value, MT01_humidity)
-        await cdu.set_simulated_int("air", c.SimulatedAir.temp.value, MT01_ambient)
+        await cdu.set_simulated_int("air", SimulatedAir.humidity.value, MT01_humidity)
+        await cdu.set_simulated_int("air", SimulatedAir.temp.value, MT01_ambient)
 
         # Assert
         sleep(3)
@@ -204,19 +200,19 @@ class Test_Dewpoint:
         initAlarmState = await cdu.read_alarm(alarmNum)
 
         # Act
-        await cdu.set_simulated_int("air", c.SimulatedAir.humidity.value, MT01_humidity)
-        await cdu.set_simulated_int("air", c.SimulatedAir.temp.value, MT01_ambient)
+        await cdu.set_simulated_int("air", SimulatedAir.humidity.value, MT01_humidity)
+        await cdu.set_simulated_int("air", SimulatedAir.temp.value, MT01_ambient)
         await cdu.set_simulated_int(
-            "rtds", c.SimulatedTemps.TT31.value, secondarySupplyTemp
+            "rtds", SimulatedTemps.TT31.value, secondarySupplyTemp
         )
         await cdu.set_simulated_int(
-            "rtds", c.SimulatedTemps.TT41.value, secondarySupplyTemp
+            "rtds", SimulatedTemps.TT41.value, secondarySupplyTemp
         )
         await cdu.set_simulated_int(
-            "rtds", c.SimulatedTemps.TT51.value, secondarySupplyTemp + 200
+            "rtds", SimulatedTemps.TT51.value, secondarySupplyTemp + 200
         )
         await cdu.set_simulated_int(
-            "rtds", c.SimulatedTemps.TT52.value, secondarySupplyTemp + 200
+            "rtds", SimulatedTemps.TT52.value, secondarySupplyTemp + 200
         )
         rf.myRedfish.patch(rf.pathRoot + rf.pathTempSetpoint, {"SetPoint": 10})
 
@@ -225,15 +221,13 @@ class Test_Dewpoint:
         finalAlarmState = await cdu.read_alarm(alarmNum)
 
         # Extra Teardown
+        await cdu.set_simulated_int("air", SimulatedAir.humidity.value, defaultHumidity)
+        await cdu.set_simulated_int("air", SimulatedAir.temp.value, defaultTemp)
         await cdu.set_simulated_int(
-            "air", c.SimulatedAir.humidity.value, c.defaultHumidity
-        )
-        await cdu.set_simulated_int("air", c.SimulatedAir.temp.value, c.defaultTemp)
-        await cdu.set_simulated_int(
-            "rtds", c.SimulatedTemps.TT31.value, c.defaultSecondarySupplyTemp
+            "rtds", SimulatedTemps.TT31.value, defaultSecondarySupplyTemp
         )
         await cdu.set_simulated_int(
-            "rtds", c.SimulatedTemps.TT41.value, c.defaultSecondarySupplyTemp
+            "rtds", SimulatedTemps.TT41.value, defaultSecondarySupplyTemp
         )
         rf.myRedfish.patch(rf.pathRoot + rf.pathTempSetpoint, {"SetPoint": 40})
         sleep(12)
@@ -253,19 +247,19 @@ class Test_Dewpoint:
         valveCmd = await cdu.read_int("FCV61")  # divide by 10
 
         # Act
-        await cdu.set_simulated_int("air", c.SimulatedAir.humidity.value, MT01_humidity)
-        await cdu.set_simulated_int("air", c.SimulatedAir.temp.value, MT01_ambient)
+        await cdu.set_simulated_int("air", SimulatedAir.humidity.value, MT01_humidity)
+        await cdu.set_simulated_int("air", SimulatedAir.temp.value, MT01_ambient)
         await cdu.set_simulated_int(
-            "rtds", c.SimulatedTemps.TT31.value, secondarySupplyTemp
+            "rtds", SimulatedTemps.TT31.value, secondarySupplyTemp
         )
         await cdu.set_simulated_int(
-            "rtds", c.SimulatedTemps.TT41.value, secondarySupplyTemp
+            "rtds", SimulatedTemps.TT41.value, secondarySupplyTemp
         )
         await cdu.set_simulated_int(
-            "rtds", c.SimulatedTemps.TT51.value, secondarySupplyTemp + 200
+            "rtds", SimulatedTemps.TT51.value, secondarySupplyTemp + 200
         )
         await cdu.set_simulated_int(
-            "rtds", c.SimulatedTemps.TT52.value, secondarySupplyTemp + 200
+            "rtds", SimulatedTemps.TT52.value, secondarySupplyTemp + 200
         )
         rf.myRedfish.patch(rf.pathRoot + rf.pathTempSetpoint, {"SetPoint": 10})
 
@@ -275,15 +269,13 @@ class Test_Dewpoint:
         finalAlarmState = await cdu.read_alarm(alarmNum)
 
         # Extra Teardown, need to set these early for 10 seconds
+        await cdu.set_simulated_int("air", SimulatedAir.humidity.value, defaultHumidity)
+        await cdu.set_simulated_int("air", SimulatedAir.temp.value, defaultTemp)
         await cdu.set_simulated_int(
-            "air", c.SimulatedAir.humidity.value, c.defaultHumidity
-        )
-        await cdu.set_simulated_int("air", c.SimulatedAir.temp.value, c.defaultTemp)
-        await cdu.set_simulated_int(
-            "rtds", c.SimulatedTemps.TT31.value, c.defaultSecondarySupplyTemp
+            "rtds", SimulatedTemps.TT31.value, defaultSecondarySupplyTemp
         )
         await cdu.set_simulated_int(
-            "rtds", c.SimulatedTemps.TT41.value, c.defaultSecondarySupplyTemp
+            "rtds", SimulatedTemps.TT41.value, defaultSecondarySupplyTemp
         )
         rf.myRedfish.patch(rf.pathRoot + rf.pathTempSetpoint, {"SetPoint": 40})
         sleep(12)
@@ -302,13 +294,13 @@ class Test_Dewpoint:
         initAlarmState = await cdu.read_alarm(alarmNum)
 
         # Act
-        await cdu.set_simulated_int("air", c.SimulatedAir.humidity.value, MT01_humidity)
-        await cdu.set_simulated_int("air", c.SimulatedAir.temp.value, MT01_ambient)
+        await cdu.set_simulated_int("air", SimulatedAir.humidity.value, MT01_humidity)
+        await cdu.set_simulated_int("air", SimulatedAir.temp.value, MT01_ambient)
         await cdu.set_simulated_int(
-            "rtds", c.SimulatedTemps.TT51.value, primarySupplyTemp
+            "rtds", SimulatedTemps.TT51.value, primarySupplyTemp
         )
         await cdu.set_simulated_int(
-            "rtds", c.SimulatedTemps.TT52.value, primarySupplyTemp
+            "rtds", SimulatedTemps.TT52.value, primarySupplyTemp
         )
 
         # Assert

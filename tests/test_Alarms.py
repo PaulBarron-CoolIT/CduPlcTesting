@@ -3,10 +3,7 @@ import pytest_asyncio
 from cdu import CDU
 from time import sleep
 from enum import Enum
-from constants import SimulatedPressures
-from constants import SimulatedTemps
-from constants import SimulatedFlows
-from constants import SimulatedAir
+from constants import *
 
 cdu = CDU()
 

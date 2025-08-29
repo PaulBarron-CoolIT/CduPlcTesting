@@ -1,7 +1,7 @@
 import pytest
 from cdu import CDU
 from time import sleep
-from constants import SimulatedPressures
+from constants import *
 
 cdu = CDU()
 

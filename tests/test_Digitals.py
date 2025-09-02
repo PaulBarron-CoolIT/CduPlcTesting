@@ -13,13 +13,13 @@ async def set_sensors_to_default():
     await my_cdu.set_LT11(True)
     await my_cdu.set_LT12(True)
     await my_cdu.set_LT13(True)
-    my_cdu.set_ack_and_clear_alarms()
+    await my_cdu.set_ack_and_clear_alarms()
     sleep(5)
     yield
     await my_cdu.set_LT11(True)
     await my_cdu.set_LT12(True)
     await my_cdu.set_LT13(True) 
-    my_cdu.set_ack_and_clear_alarms()       
+    await my_cdu.set_ack_and_clear_alarms()       
     return
 
 
@@ -30,7 +30,7 @@ class Test_Digitals:
     async def test_set_LT11_false_results_in_alarm_79_active(self):
         # Arrange
         alarmNum = 79
-        initVal = await my_cdu.read_LT11()
+        initVal = await my_cdu.LT11
         initAlarm = await my_cdu.read_alarm(alarmNum)
 
         # Act
@@ -38,7 +38,7 @@ class Test_Digitals:
         sleep(5)
 
         # Assert
-        finalVal = await my_cdu.read_LT11()
+        finalVal = await my_cdu.LT11
         finalAlarm = await my_cdu.read_alarm(alarmNum)
         assert (initVal, initAlarm, finalVal, finalAlarm) == (True, False, False, True)
 
@@ -49,7 +49,7 @@ class Test_Digitals:
         alarmNum = 79
         await my_cdu.set_LT11(False)
         sleep(5)
-        initVal = await my_cdu.read_LT11()
+        initVal = await my_cdu.LT11
         initAlarm = await my_cdu.read_alarm(alarmNum)
 
         # Act
@@ -57,7 +57,7 @@ class Test_Digitals:
         sleep(5)
 
         # Assert
-        finalVal = await my_cdu.read_LT11()
+        finalVal = await my_cdu.LT11
         finalAlarm = await my_cdu.read_alarm(alarmNum)
         assert (initVal, initAlarm, finalVal, finalAlarm) == (False, True, True, False)
 
@@ -66,7 +66,7 @@ class Test_Digitals:
     async def test_set_LT12_false_results_in_alarm_80_active(self):
         # Arrange
         alarmNum = 80
-        initVal = await my_cdu.read_LT12()
+        initVal = await my_cdu.LT12
         initAlarm = await my_cdu.read_alarm(alarmNum)
 
         # Act
@@ -74,7 +74,7 @@ class Test_Digitals:
         sleep(5)
 
         # Assert
-        finalVal = await my_cdu.read_LT12()
+        finalVal = await my_cdu.LT12
         finalAlarm = await my_cdu.read_alarm(alarmNum)
         assert (initVal, initAlarm, finalVal, finalAlarm) == (True, False, False, True)
 
@@ -85,7 +85,7 @@ class Test_Digitals:
         alarmNum = 80
         await my_cdu.set_LT12(False)
         sleep(5)
-        initVal = await my_cdu.read_LT12()
+        initVal = await my_cdu.LT12
         initAlarm = await my_cdu.read_alarm(alarmNum)
 
         # Act
@@ -93,7 +93,7 @@ class Test_Digitals:
         sleep(5)
 
         # Assert
-        finalVal = await my_cdu.read_LT12()
+        finalVal = await my_cdu.LT12
         finalAlarm = await my_cdu.read_alarm(alarmNum)
         assert (initVal, initAlarm, finalVal, finalAlarm) == (False, True, True, False)
 
@@ -102,8 +102,8 @@ class Test_Digitals:
     async def test_set_LT11_and_LT12_false_results_in_alarm_81_active(self):
         # Arrange
         alarmNum = 81
-        initVal1 = await my_cdu.read_LT11()
-        initVal2 = await my_cdu.read_LT12()
+        initVal1 = await my_cdu.LT11
+        initVal2 = await my_cdu.LT12
         initAlarm = await my_cdu.read_alarm(alarmNum)
         sleep(5)
 
@@ -113,8 +113,8 @@ class Test_Digitals:
         sleep(5)
 
         # Assert
-        finalVal1 = await my_cdu.read_LT11()
-        finalVal2 = await my_cdu.read_LT12()
+        finalVal1 = await my_cdu.LT11
+        finalVal2 = await my_cdu.LT12
         finalAlarm = await my_cdu.read_alarm(alarmNum)
         assert (initVal1, initVal2, initAlarm, finalVal1, finalVal2, finalAlarm) == (
             True,
@@ -133,8 +133,8 @@ class Test_Digitals:
         await my_cdu.set_LT11(False)
         await my_cdu.set_LT12(False)
         sleep(5)
-        initVal1 = await my_cdu.read_LT11()
-        initVal2 = await my_cdu.read_LT12()
+        initVal1 = await my_cdu.LT11
+        initVal2 = await my_cdu.LT12
         initAlarm = await my_cdu.read_alarm(alarmNum)
 
         # Act
@@ -143,8 +143,8 @@ class Test_Digitals:
         sleep(5)
 
         # Assert
-        finalVal1 = await my_cdu.read_LT11()
-        finalVal2 = await my_cdu.read_LT12()
+        finalVal1 = await my_cdu.LT11
+        finalVal2 = await my_cdu.LT12
         finalAlarm = await my_cdu.read_alarm(alarmNum)
         assert (initVal1, initVal2, initAlarm, finalVal1, finalVal2, finalAlarm) == (
             False,

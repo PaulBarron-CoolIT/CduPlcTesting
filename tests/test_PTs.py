@@ -18,7 +18,7 @@ class Test_PTs:
             "pressures", SimulatedPressures.PT01.value, simulatedValue
         )
         sleep(3)
-        readVal = await my_cdu.read_int(scaledOutput)
+        readVal = await my_cdu.PT01
         assert readVal == scaledHmiValue
 
     @pytest.mark.asyncio

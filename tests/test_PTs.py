@@ -1,9 +1,10 @@
 import pytest
-from cdu import CDU
 from time import sleep
-from constants import SimulatedPressures
+from cdu import MyCDU
+from constants import *
+from opcua_wrapper import *
 
-cdu = CDU()
+my_cdu = MyCDU(OpcuaWrapper(host_ip, opc_port))
 
 
 class Test_PTs:
@@ -13,22 +14,22 @@ class Test_PTs:
     )
     @pytest.mark.asyncio
     async def test_set_PT(self, scaledOutput, simulatedValue, scaledHmiValue):
-        await cdu.set_simulated_int(
+        await my_cdu.set_simulated_int(
             "pressures", SimulatedPressures.PT01.value, simulatedValue
         )
         sleep(3)
-        readVal = await cdu.read_int(scaledOutput)
+        readVal = await my_cdu.read_int(scaledOutput)
         assert readVal == scaledHmiValue
 
     @pytest.mark.asyncio
     async def test_alarm_47(self):
-        await cdu.set_simulated_int("pressures", SimulatedPressures.PT01.value, 6000)
-        await cdu.set_ack_and_clear_alarms()
+        await my_cdu.set_simulated_int("pressures", SimulatedPressures.PT01.value, 6000)
+        await my_cdu.set_ack_and_clear_alarms()
         sleep(3)
 
-        initResp = await cdu.read_alarm(47)
-        await cdu.set_simulated_int("pressures", SimulatedPressures.PT01.value, 21000)
+        initResp = await my_cdu.read_alarm(47)
+        await my_cdu.set_simulated_int("pressures", SimulatedPressures.PT01.value, 21000)
 
         sleep(3)
-        finalResp = await cdu.read_alarm(47)
+        finalResp = await my_cdu.read_alarm(47)
         assert (initResp, finalResp) == (False, True)

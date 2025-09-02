@@ -17,6 +17,26 @@ defaultFlowPrimary = 450
 defaultHumidity = 250
 defaultTemp = 400
 
+host_ip = "192.168.1.2" # "192.168.45.20" #
+opc_port = 48020
+login_host = "https://" + host_ip
+login_account = "CoolIT"
+login_password = "CITRDFSH567"
+
+
+
+# Redfish stuff
+pathRoot = "/redfish/v1/"
+pathFlowSetpoint = "Chassis/CHxChassis/Controls/FlowSetpoint"
+pathDpSetpoint = "Chassis/CHxChassis/Controls/DPSetpoint"
+pathTempSetpoint = "Chassis/CHxChassis/Controls/TemperatureSetpoint"
+
+bodyEnabled = {"Mode": "Enabled"}
+bodyDisabled = {"Mode": "Disabled"}
+
+automaticState = "Automatic"
+disabledState = "Disabled"
+
 
 class SimulatedTemps(Enum):
     TT01 = 0
@@ -87,7 +107,7 @@ class VfdData(Enum):
     Vfd31_SpeedScaling_46_02_Hz_1dec = 11
 
 
-class BmsHoldRegisterAddress(Enum):
+# class BmsHoldRegisterAddress(Enum):
     # Int 16s, read only
     Status = 0
     GroupStatus = 1
@@ -160,7 +180,7 @@ class BmsHoldRegisterAddress(Enum):
     BmsFlowUnits = 205
 
 
-class TestAutomationHoldRegisterAddress(Enum):
+# class TestAutomationHoldRegisterAddress(Enum):
     buttonLocalCDUEnable_coil11Address = 400  # r/w
     setupDisplay_hmiFollowsBms_coil12Address = 401  # r/w
 

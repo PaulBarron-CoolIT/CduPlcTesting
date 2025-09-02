@@ -1,32 +1,26 @@
 import pytest
 import pytest_asyncio
-from cdu import CDU
-import redfish_wrapper
+from cdu import MyCDU
 from time import sleep
+from opcua_wrapper import *
+from constants import *
+from redfish_wrapper import *
 
-cdu = CDU()
+my_cdu = MyCDU(OpcuaWrapper(host_ip, opc_port))
 
-login_host = "https://192.168.1.2"
-login_account = "CoolIT"
-login_password = "CITRDFSH567"
-myRedfish = redfish_wrapper.RedfishWrapper(login_host, login_account, login_password)
+myRedfish = RedfishWrapper(login_host, login_account, login_password)
 
-pathRoot = "/redfish/v1/"
-pathFlowSetpoint = "Chassis/CHxChassis/Controls/FlowSetpoint"
-pathDpSetpoint = "Chassis/CHxChassis/Controls/DPSetpoint"
-pathTempSetpoint = "Chassis/CHxChassis/Controls/TemperatureSetpoint"
-
-bodyEnabled = {"Mode": "Enabled"}
-bodyDisabled = {"Mode": "Disabled"}
-
-automaticState = "Automatic"
-disabledState = "Disabled"
-
-
-@pytest_asyncio.fixture(scope="class")
+@pytest_asyncio.fixture(scope="session")
 async def redfishSetup():
     myRedfish.connect()
+    yield
+    myRedfish.disconnect()
 
+@pytest_asyncio.fixture()
+async def reset_default_dp():
+    defaultDpSetpoint = 50
+    yield
+    myRedfish.patch(pathRoot + pathDpSetpoint, {"SetPoint": defaultDpSetpoint})
 
 @pytest.mark.usefixtures("redfishSetup")
 class Test_RedFish:
@@ -146,6 +140,7 @@ class Test_RedFish:
         # Assert
         assert (flowControlMode, dpControlMode) == (disabledState, automaticState)
 
+    @pytest.mark.usefixtures('reset_default_dp')
     @pytest.mark.parametrize(
         "setpoint", [20, 350]
     )  # Redfish standard is kPa: Default range 34.5-344.7
@@ -155,14 +150,14 @@ class Test_RedFish:
     ):
         # Arrange
         alarmNum = 276
-        initAlarm = await cdu.read_alarm(alarmNum)
+        initAlarm = await my_cdu.read_alarm(alarmNum)
 
         # Act
         myRedfish.patch(pathRoot + pathDpSetpoint, {"SetPoint": setpoint})
         sleep(4)
 
         # Assert
-        finalAlarm = await cdu.read_alarm(alarmNum)
-        await cdu.set_ack_and_clear_alarms()
+        finalAlarm = await my_cdu.read_alarm(alarmNum)
+        await my_cdu.set_ack_and_clear_alarms()
         sleep(5)
         assert (initAlarm, finalAlarm) == (False, True)

@@ -1,6 +1,6 @@
 from enum import Enum
-from opcua import myOpcUa
-from constants import SimulatedDigitals
+from opcua_wrapper import *
+from constants import *
 
 ns = 4
 nodeidRoot = "Root"
@@ -14,63 +14,50 @@ nodeidAckAndClear = "clearAndAckAlarms"
 def Create_node_id(endpoint):
     return "ns=" + str(ns) + ";" + "s=" + nodeidRoot + "." + endpoint
 
+class MyCDU:
+    def __init__(self, comms):
+        self.commsInterface = comms
 
-class CDU:
-    commsInterface = myOpcUa("192.168.1.2", 48020)
-
-    def __init__(self):
-        pass
-
-    @classmethod
     async def set_ack_and_clear_alarms(self):
         await self.commsInterface.write_bit(Create_node_id(nodeidAckAndClear), True)
 
-    @classmethod
     async def set_LT11(self, writeVal):
         await self.commsInterface.write_array_bit(
             Create_node_id(nodeidDigital), SimulatedDigitals.LT11, writeVal
         )
 
-    @classmethod
     async def set_LT12(self, writeVal):
         await self.commsInterface.write_array_bit(
             Create_node_id(nodeidDigital), SimulatedDigitals.LT12, writeVal
         )
 
-    @classmethod
     async def set_LT13(self, writeVal):
         await self.commsInterface.write_array_bit(
             Create_node_id(nodeidDigital), SimulatedDigitals.LT13, writeVal
         )
 
-    @classmethod
     async def set_int(self, nodeid, writeVal):
         await self.commsInterface.write_int(Create_node_id(nodeid), writeVal)
 
-    @classmethod
     async def set_simulated_int(self, nodeid, index, writeVal):
         await self.commsInterface.write_array_int(
             Create_node_id(nodeidSimulatedInputs + "." + nodeid), index, writeVal
         )
 
-    @classmethod
     async def read_LT11(self):
         return await self.commsInterface.read_array_bit(
             Create_node_id(nodeidDigital), SimulatedDigitals.LT11
         )
 
-    @classmethod
     async def read_LT12(self):
         return await self.commsInterface.read_array_bit(
             Create_node_id(nodeidDigital), SimulatedDigitals.LT12
         )
 
-    @classmethod
     async def read_alarm(self, alarmNum):
         return await self.commsInterface.read_bit(
             Create_node_id(nodeidAlarm + str(alarmNum))
         )
 
-    @classmethod
     async def read_int(self, nodeid):
         return await self.commsInterface.read_int(Create_node_id(nodeid))

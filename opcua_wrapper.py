@@ -5,9 +5,7 @@ import asyncua
 _logger = logging.getLogger(__name__)
 
 
-class myOpcUa:
-
-    url = ""
+class OpcuaWrapper():
 
     def __init__(self, ip, port):
         self.url = "opc.tcp://" + ip + ":" + str(port)  # 192.168.1.2:48020

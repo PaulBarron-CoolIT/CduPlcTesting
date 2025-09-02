@@ -1,36 +1,45 @@
 import pytest
-from cdu import CDU
-import time
 import pytest_asyncio
+from time import sleep
+from cdu import MyCDU
+from opcua_wrapper import *
+from constants import *
 
-cdu = CDU()
-
-
-@pytest_asyncio.fixture(scope="class")
-async def expensive_setup():
-    await cdu.set_LT11(True)
-    await cdu.set_LT12(True)
-    await cdu.set_LT13(True)
-    return time.sleep(5)
+my_cdu = MyCDU(OpcuaWrapper(host_ip, opc_port))
 
 
-@pytest.mark.usefixtures("expensive_setup")
+@pytest_asyncio.fixture(scope="function")
+async def set_sensors_to_default():
+    await my_cdu.set_LT11(True)
+    await my_cdu.set_LT12(True)
+    await my_cdu.set_LT13(True)
+    my_cdu.set_ack_and_clear_alarms()
+    sleep(5)
+    yield
+    await my_cdu.set_LT11(True)
+    await my_cdu.set_LT12(True)
+    await my_cdu.set_LT13(True) 
+    my_cdu.set_ack_and_clear_alarms()       
+    return
+
+
+@pytest.mark.usefixtures("set_sensors_to_default")
 class Test_Digitals:
     @pytest.mark.asyncio
     # Warning: Reservoir Level Error
     async def test_set_LT11_false_results_in_alarm_79_active(self):
         # Arrange
         alarmNum = 79
-        initVal = await cdu.read_LT11()
-        initAlarm = await cdu.read_alarm(alarmNum)
+        initVal = await my_cdu.read_LT11()
+        initAlarm = await my_cdu.read_alarm(alarmNum)
 
         # Act
-        await cdu.set_LT11(False)
-        time.sleep(3)
+        await my_cdu.set_LT11(False)
+        sleep(5)
 
         # Assert
-        finalVal = await cdu.read_LT11()
-        finalAlarm = await cdu.read_alarm(alarmNum)
+        finalVal = await my_cdu.read_LT11()
+        finalAlarm = await my_cdu.read_alarm(alarmNum)
         assert (initVal, initAlarm, finalVal, finalAlarm) == (True, False, False, True)
 
     @pytest.mark.asyncio
@@ -38,35 +47,35 @@ class Test_Digitals:
     async def test_set_LT11_true_results_in_alarm_79_inActive(self):
         # Arrange
         alarmNum = 79
-        await cdu.set_LT11(True)
-        time.sleep(3)
-        initVal = await cdu.read_LT11()
-        initAlarm = await cdu.read_alarm(alarmNum)
+        await my_cdu.set_LT11(False)
+        sleep(5)
+        initVal = await my_cdu.read_LT11()
+        initAlarm = await my_cdu.read_alarm(alarmNum)
 
         # Act
-        await cdu.set_LT11(True)
-        time.sleep(3)
+        await my_cdu.set_LT11(True)
+        sleep(5)
 
         # Assert
-        finalVal = await cdu.read_LT11()
-        finalAlarm = await cdu.read_alarm(alarmNum)
-        assert (initVal, initAlarm, finalVal, finalAlarm) == (True, False, True, False)
+        finalVal = await my_cdu.read_LT11()
+        finalAlarm = await my_cdu.read_alarm(alarmNum)
+        assert (initVal, initAlarm, finalVal, finalAlarm) == (False, True, True, False)
 
     @pytest.mark.asyncio
     # 80 Warning: Reservoir Level Low
     async def test_set_LT12_false_results_in_alarm_80_active(self):
         # Arrange
         alarmNum = 80
-        initVal = await cdu.read_LT12()
-        initAlarm = await cdu.read_alarm(alarmNum)
+        initVal = await my_cdu.read_LT12()
+        initAlarm = await my_cdu.read_alarm(alarmNum)
 
         # Act
-        await cdu.set_LT12(False)
-        time.sleep(3)
+        await my_cdu.set_LT12(False)
+        sleep(5)
 
         # Assert
-        finalVal = await cdu.read_LT12()
-        finalAlarm = await cdu.read_alarm(alarmNum)
+        finalVal = await my_cdu.read_LT12()
+        finalAlarm = await my_cdu.read_alarm(alarmNum)
         assert (initVal, initAlarm, finalVal, finalAlarm) == (True, False, False, True)
 
     @pytest.mark.asyncio
@@ -74,38 +83,39 @@ class Test_Digitals:
     async def test_set_LT12_true_results_in_alarm_80_inActive(self):
         # Arrange
         alarmNum = 80
-        await cdu.set_LT12(True)
-        time.sleep(3)
-        initVal = await cdu.read_LT12()
-        initAlarm = await cdu.read_alarm(alarmNum)
+        await my_cdu.set_LT12(False)
+        sleep(5)
+        initVal = await my_cdu.read_LT12()
+        initAlarm = await my_cdu.read_alarm(alarmNum)
 
         # Act
-        await cdu.set_LT12(True)
-        time.sleep(3)
+        await my_cdu.set_LT12(True)
+        sleep(5)
 
         # Assert
-        finalVal = await cdu.read_LT12()
-        finalAlarm = await cdu.read_alarm(alarmNum)
-        assert (initVal, initAlarm, finalVal, finalAlarm) == (True, False, True, False)
+        finalVal = await my_cdu.read_LT12()
+        finalAlarm = await my_cdu.read_alarm(alarmNum)
+        assert (initVal, initAlarm, finalVal, finalAlarm) == (False, True, True, False)
 
     @pytest.mark.asyncio
     # 81 Critical: Reservoir Empty
     async def test_set_LT11_and_LT12_false_results_in_alarm_81_active(self):
         # Arrange
         alarmNum = 81
-        initVal1 = await cdu.read_LT11()
-        initVal2 = await cdu.read_LT12()
-        initAlarm = await cdu.read_alarm(alarmNum)
+        initVal1 = await my_cdu.read_LT11()
+        initVal2 = await my_cdu.read_LT12()
+        initAlarm = await my_cdu.read_alarm(alarmNum)
+        sleep(5)
 
         # Act
-        await cdu.set_LT11(False)
-        await cdu.set_LT12(False)
-        time.sleep(3)
+        await my_cdu.set_LT11(False)
+        await my_cdu.set_LT12(False)
+        sleep(5)
 
         # Assert
-        finalVal1 = await cdu.read_LT11()
-        finalVal2 = await cdu.read_LT12()
-        finalAlarm = await cdu.read_alarm(alarmNum)
+        finalVal1 = await my_cdu.read_LT11()
+        finalVal2 = await my_cdu.read_LT12()
+        finalAlarm = await my_cdu.read_alarm(alarmNum)
         assert (initVal1, initVal2, initAlarm, finalVal1, finalVal2, finalAlarm) == (
             True,
             True,
@@ -120,19 +130,22 @@ class Test_Digitals:
     async def test_set_LT12_and_LT12_true_results_in_alarm_81_inActive(self):
         # Arrange
         alarmNum = 81
-        initVal1 = await cdu.read_LT11()
-        initVal2 = await cdu.read_LT12()
-        initAlarm = await cdu.read_alarm(alarmNum)
+        await my_cdu.set_LT11(False)
+        await my_cdu.set_LT12(False)
+        sleep(5)
+        initVal1 = await my_cdu.read_LT11()
+        initVal2 = await my_cdu.read_LT12()
+        initAlarm = await my_cdu.read_alarm(alarmNum)
 
         # Act
-        await cdu.set_LT11(True)
-        await cdu.set_LT12(True)
-        time.sleep(3)
+        await my_cdu.set_LT11(True)
+        await my_cdu.set_LT12(True)
+        sleep(5)
 
         # Assert
-        finalVal1 = await cdu.read_LT11()
-        finalVal2 = await cdu.read_LT12()
-        finalAlarm = await cdu.read_alarm(alarmNum)
+        finalVal1 = await my_cdu.read_LT11()
+        finalVal2 = await my_cdu.read_LT12()
+        finalAlarm = await my_cdu.read_alarm(alarmNum)
         assert (initVal1, initVal2, initAlarm, finalVal1, finalVal2, finalAlarm) == (
             False,
             False,
@@ -147,6 +160,6 @@ class Test_Digitals:
     #     await myCDU.setLT11(input_states[0])
     #     await myCDU.setLT12(input_states[1])
     #     await myCDU.setLT13(input_states[2])
-    #     time.sleep(3)
+    #     sleep(5)
     #     result = await myCDU.readAlarm(79)
     #     assert result == expected_result

@@ -1,6 +1,6 @@
 import redfish
-import redfish_utilities
-import json
+#import redfish_utilities
+#import json
 
 
 class RedfishWrapper:
@@ -12,6 +12,9 @@ class RedfishWrapper:
 
     def connect(self):
         self.REDFISH_OBJ.login(auth="basic")
+
+    def disconnect(self):
+        self.REDFISH_OBJ.logout()
 
     def getState(self, path):
         response = self.REDFISH_OBJ.get(path, None)

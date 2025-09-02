@@ -14,6 +14,10 @@ myRedfish = RedfishWrapper(login_host, login_account, login_password)
 async def redfishSetup():
     myRedfish.connect()
     yield
+    myRedfish.patch(
+        pathRoot + "ThermalEquipment/CDUs/CHx1500/Actions/CoolingUnit.SetMode",
+        bodyEnabled,
+    )
     myRedfish.disconnect()
 
 @pytest_asyncio.fixture()
@@ -21,6 +25,9 @@ async def reset_default_dp():
     defaultDpSetpoint = 50
     yield
     myRedfish.patch(pathRoot + pathDpSetpoint, {"SetPoint": defaultDpSetpoint})
+    # Todo set Flow setpoint back to default        myRedfish.patch(pathRoot + pathFlowSetpoint, {"SetPoint": setpoint})
+    # Todo set Temp setpoint back to default        myRedfish.patch(pathRoot + pathTempSetpoint, {"SetPoint": setpoint})
+    my_cdu.set_ack_and_clear_alarms()
 
 @pytest.mark.usefixtures("redfishSetup")
 class Test_RedFish:

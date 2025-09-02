@@ -1,8 +1,8 @@
 import pytest
 import pytest_asyncio
-from cdu import MyCDU
 from time import sleep
 from constants import *
+from cdu import *
 from opcua_wrapper import *
 
 my_cdu = MyCDU(OpcuaWrapper(host_ip, opc_port))
@@ -195,6 +195,7 @@ class Test_Alarms:
         sleep(3)
         finalAlarmState = await my_cdu.read_alarm(alarmNum)
         assert (initAlarmState, finalAlarmState) == (False, True)
+# Todo: Need to add a check that the CDU is on, not off otherwise some tests fail
 
     @pytest.mark.parametrize(
         "alarmNum, supplyPressureMilliamps, returnPressureMilliamps",
@@ -239,6 +240,7 @@ class Test_Alarms:
         sleep(3)
         finalAlarmState = await my_cdu.read_alarm(alarmNum)
         assert (initAlarmState, finalAlarmState) == (False, True)
+# Todo: Need to add a check that the CDU is on, not off otherwise some tests fail
 
     @pytest.mark.parametrize("alarmNum, temp", [(235, 1500)])
     @pytest.mark.asyncio

@@ -17,7 +17,7 @@ defaultFlowPrimary = 450
 defaultHumidity = 250
 defaultTemp = 400
 
-host_ip = "192.168.1.2" # "192.168.45.20" #
+host_ip = "192.168.45.48" # "192.168.1.2" # 
 opc_port = 48020
 login_host = "https://" + host_ip
 login_account = "CoolIT"

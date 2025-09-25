@@ -1,12 +1,11 @@
 import pytest
 import pytest_asyncio
 from time import sleep
-from cdu import MyCDU
+from cdu import *
 from opcua_wrapper import *
 from constants import *
 
-my_cdu = MyCDU(OpcuaWrapper(host_ip, opc_port))
-
+my_cdu = BaseCDU(OpcuaCduInterface(host_ip, opc_port))
 
 @pytest_asyncio.fixture(scope="function")
 async def set_sensors_to_default():

@@ -5,7 +5,7 @@ from constants import *
 from cdu import *
 from opcua_wrapper import *
 
-my_cdu = MyCDU(OpcuaWrapper(host_ip, opc_port))
+my_cdu = BaseCDU(OpcuaWrapper(host_ip, opc_port))
 
 defaultSecondarySupplyPressure = 6900
 defaultSecondaryReturnPressure = 8000

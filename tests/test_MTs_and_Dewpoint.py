@@ -6,7 +6,7 @@ from cdu import *
 from opcua_wrapper import *
 from redfish_wrapper import *
 
-my_cdu = MyCDU(OpcuaWrapper(host_ip, opc_port))
+my_cdu = BaseCDU(OpcuaWrapper(host_ip, opc_port))
 myRedfish = RedfishWrapper(login_host, login_account, login_password)
 
 @pytest_asyncio.fixture(scope="session")

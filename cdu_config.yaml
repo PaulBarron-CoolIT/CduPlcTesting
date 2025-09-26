@@ -11,13 +11,20 @@ CDU:
       opcua_endpoint: "scaledHmiVariables"    
     sensorFailModePump:
       opcua_endpoint: "configPumpControl.sensorFailMode"
+    sensorFailSpeedPump:
+      opcua_endpoint: "configPumpControl.sensorFailSpeed"
     sensorFailModeTemp:
       opcua_endpoint: "configTempControl.sensorFailMode"
+    sensorFailOutputFlowCommand:
+      opcua_endpoint: "configTempControl.sensorFailOutput"
 
     P31CommandedSpeed:
       opcua_endpoint: "P31GenericSignals.SpeedCommand_Pct_2dec"
     P41CommandedSpeed:
       opcua_endpoint: "P41GenericSignals.SpeedCommand_Pct_2dec"
+    ValveCommandedPosition:
+      opcua_endpoint: "FCV61"
+      opcua_array_bit: 2
 
     LT11:
       opcua_endpoint: "simulatedInputs.digital"
@@ -100,3 +107,31 @@ CDU:
     FT61:
       opcua_endpoint: "simulatedInputs.flow"
       opcua_array_bit: 1
+
+    TT01:
+      opcua_endpoint: "simulatedInputs.rtds"
+      opcua_array_bit: 0
+    TT02:
+      opcua_endpoint: "simulatedInputs.rtds"
+      opcua_array_bit: 1
+    TT31:
+      opcua_endpoint: "simulatedInputs.rtds"
+      opcua_array_bit: 2
+    TT41:
+      opcua_endpoint: "simulatedInputs.rtds"
+      opcua_array_bit: 3    
+    TT61:
+      opcua_endpoint: "simulatedInputs.rtds"
+      opcua_array_bit: 4
+    TT62:
+      opcua_endpoint: "simulatedInputs.rtds"
+      opcua_array_bit: 5
+    TT51:
+      opcua_endpoint: "simulatedInputs.rtds"
+      opcua_array_bit: 6
+    TT52:
+      opcua_endpoint: "simulatedInputs.rtds"
+      opcua_array_bit: 7
+    TT45:
+      opcua_endpoint: "simulatedInputs.rtds"
+      opcua_array_bit: 8

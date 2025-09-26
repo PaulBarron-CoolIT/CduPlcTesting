@@ -19,6 +19,18 @@ class BaseCDU(ABC):
     async def LT13(self):
         return await self.commsInterface.read_array_bit("LT13")
 
+    @async_property
+    async def PT01(self):
+        return await self.commsInterface.read_array_int("PT01")
+
+    @async_property
+    async def PT02(self):
+        return await self.commsInterface.read_array_int("PT02")
+
+    @async_property
+    async def FT01(self):
+        return await self.commsInterface.read_array_int("FT01")   
+    
     async def set_ack_and_clear_alarms(self):
         await self.commsInterface.write_bit("clearAndAckAlarms", True)
 
@@ -48,3 +60,9 @@ class BaseCDU(ABC):
     
     async def set_sensor_fail_mode_pump(self, writeVal):
         return await self.commsInterface.write_byte("sensorFailModePump", writeVal)
+
+    async def set_sensor_fail_mode_temp(self, writeVal):
+        return await self.commsInterface.write_byte("sensorFailModeTemp", writeVal)
+    
+from pprint import pprint
+pprint(vars(BaseCDU))

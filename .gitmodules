@@ -1,0 +1,3 @@
+[submodule "redfish-testing"]
+	path = redfish-testing
+	url = https://github.com/CoolITSystemsInc/redfish-testing

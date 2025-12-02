@@ -1,0 +1,58 @@
+CDU:
+  sensors:
+    PT31:
+      opcua_endpoint: "simulatedInputs.pressures"
+      opcua_array_bit: 0
+    PT32:
+      opcua_endpoint: "simulatedInputs.pressures"
+      opcua_array_bit: 1
+    PT12:
+      opcua_endpoint: "simulatedInputs.pressures"
+      opcua_array_bit: 2
+    PT22:
+      opcua_endpoint: "simulatedInputs.pressures"
+      opcua_array_bit: 3    
+    PT44:
+      opcua_endpoint: "simulatedInputs.pressures"
+      opcua_array_bit: 4
+    PT45:
+      opcua_endpoint: "simulatedInputs.pressures"
+      opcua_array_bit: 5
+    PT41:
+      opcua_endpoint: "simulatedInputs.pressures"
+      opcua_array_bit: 6
+    PT42:
+      opcua_endpoint: "simulatedInputs.pressures"
+      opcua_array_bit: 7
+    PT11:
+      opcua_endpoint: "simulatedInputs.pressures"
+      opcua_array_bit: 8
+    PT21:
+      opcua_endpoint: "simulatedInputs.pressures"
+      opcua_array_bit: 11
+
+    TT31:
+      opcua_endpoint: "simulatedInputs.rtds"
+      opcua_array_bit: 0
+    TT32:
+      opcua_endpoint: "simulatedInputs.rtds"
+      opcua_array_bit: 1
+    TT44:
+      opcua_endpoint: "simulatedInputs.rtds"
+      opcua_array_bit: 2
+    TT45:
+      opcua_endpoint: "simulatedInputs.rtds"
+      opcua_array_bit: 3    
+    TT21:
+      opcua_endpoint: "simulatedInputs.rtds"
+      opcua_array_bit: 4
+    TT11:
+      opcua_endpoint: "simulatedInputs.rtds"
+      opcua_array_bit: 6
+    TT12:
+      opcua_endpoint: "simulatedInputs.rtds"
+      opcua_array_bit: 7
+    TT22:
+      opcua_endpoint: "simulatedInputs.rtds"
+      opcua_array_bit: 8
+

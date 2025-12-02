@@ -63,6 +63,3 @@ class BaseCDU(ABC):
 
     async def set_sensor_fail_mode_temp(self, writeVal):
         return await self.commsInterface.write_byte("sensorFailModeTemp", writeVal)
-    
-from pprint import pprint
-pprint(vars(BaseCDU))

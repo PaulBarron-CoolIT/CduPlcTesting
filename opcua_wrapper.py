@@ -13,9 +13,9 @@ def Create_node_id(endpoint):
     return "ns=" + str(ns) + ";" + "s=" + "Root" + "." + endpoint
 
 class OpcuaCduInterface(CommsInterface):
-    def __init__(self, ip, port):
+    def __init__(self, ip, port, yaml_file):
         self.url = "opc.tcp://" + ip + ":" + str(port)
-        with open("cdu_config.yaml", "r") as f:
+        with open(yaml_file, "r") as f:
             config = yaml.safe_load(f)
         self.comms_data = config["CDU"]["sensors"]
 
